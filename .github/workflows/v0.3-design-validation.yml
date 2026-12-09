@@ -14,6 +14,7 @@ on:
       - 'tests/v0.3/**'
       - 'tests/vnext/**'
       - 'tests/documentation/**'
+      - 'tests/project-history/**'
       - 'standards/**'
       - 'docs/upgrades/**'
       - 'scripts/**'
@@ -73,3 +74,5 @@ jobs:
           python3 tests/vnext/run-diagram-source-tests.py
       - name: Synthetic documentation navigation and freshness exercises
         run: python3 tests/documentation/run-validation.py
+      - name: Offline project history and synchronization projection
+        run: python3 tests/project-history/run-validation.py

@@ -90,3 +90,5 @@ Never represent CI green as independent business acceptance; never imply a merge
 ## 适用的文档影响
 
 按[文档标准](../standards/documentation/README.md#每次交付只维护受影响内容)在本交付给出文档中心入口、本次更新的原来源/Feature关联与导航、实际检查/生成结果及未同步项；无影响说明依据，未执行/失败不能写已同步。外部状态带真实观察时间，派生页另记生成时间。只报受影响部分，不复制完整库或重复QA结果。
+
+Lite / Full 共用 Linear ID 与准确版本。Lite 分别记录执行者验证、Owner 对独立 QA 的决定、实际独立 QA（如执行）与合并授权；Master 按[项目历史](project-history.md)追加实质事件。

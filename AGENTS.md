@@ -12,6 +12,11 @@
 - 同一项目、职责及当前授权范围优先接续已有 Agent，会话不可用或隔离要求不满足才新建；按[接续规则](workflow/agent-protocol.md#优先接续已有-agent)复用准确成果、只补变化，不靠会话记忆跳过实时核验。
 - 该授权不扩展至重大设计决策、业务编码、PR 合并、发布、生产部署、破坏性操作或最终验收。新增 Linear Loops、自托管编排、常驻调度器仍须单独授权。
 
+## 正式任务与交付
+
+- 开始正式任务或创建 PR 前，Master 核验已有真实 Linear ID 或查重建单；同一任务多个 PR、返工和模式升级沿用原 ID。Owner 决定或预先授权模式，详见[Lite / Full 交付](workflow/delivery-tracks.md)。
+- Lite 先做针对性验证和一次真实独立代码审查；由 Owner 决定该版本是否省略独立 QA，并分别决定合并。Master 按[项目历史](contracts/project-history.md)把实质决定、评审与交付汇集到本地 SQLite，再更新 Linear 审阅标签和置顶文档。
+
 ## 小团队与不过度设计
 
 - Owner / PM 保留最终决定权；技术成员在已批准范围内负责技术、编码、接口联测和获批准部署的执行。按[小团队协作](workflow/small-team-collaboration.md)明确真人交付负责人、实际执行者、审查者和批准人；角色可兼任，独立审查不可自审。
@@ -27,7 +32,7 @@
 - Solution Architect做技术初评，在Catalog按Very High/High/Medium/Low/Very Low评估实现复杂度，并交付连贯完整系统方案，说明职责、接口/数据、跨模块正常及失败流程、技术取舍、运行质量与演进；图、模型、API 和 ADR 支持正文。
 - UI明确概念图→Owner/获授权团队成员确认→按批准前端栈和原型授权制作高保真可运行原型；明确的局部变更直接复用。用 Impeccable 审查任务体验、组件/Profile 一致性和实际前端；不强制 Figma。概念可由 Owner 或获授权成员确认，重大设计和编码批准不下放。质量不按页面、tokens、热点数量评价。
 - Master 对整体推进、内容充分性、跨角色一致性、取舍整合和交付质量负责；不足应退修，不替代独立审查或 Owner 批准。按[角色成果标准](contracts/role-deliverables.md)提供统一成果入口，审计置于附录。
-- Master依据SA复杂度、功能关系/依赖、价值与风险规划milestone/iteration和进度；Context Coordinator只提供共享上下文/恢复能力。QA交付可追溯Test Cases与逐版本Test Results。Owner评审统一入口为[评审中心 #14](https://github.com/leohuqi/Personal_AI_Development_Framework/issues/14)，接受入口评论或当前对话原话，Master同步并保留结论/适用版本。
+- Master依据SA复杂度、功能关系/依赖、价值与风险规划milestone/iteration和进度；Context Coordinator只提供共享上下文/恢复能力。QA交付可追溯Test Cases与逐版本Test Results。Owner 评审使用项目的 Linear 自定义视图；Master 接收 Issue 评论或当前对话回复并持久化到项目。历史框架评审见[评审中心 #14](https://github.com/leohuqi/Personal_AI_Development_Framework/issues/14)。
 - 共用消息/执行/Handoff 规则集中在[Agent 协议](workflow/agent-protocol.md)，首次相关动作前必须读取；机器字段可用本地草稿生成器，不以文档重复代替实际证据。Context Coordinator 默认作为共享能力，按需独立启用。
 
 ## 可裁剪架构与术语能力（候选）

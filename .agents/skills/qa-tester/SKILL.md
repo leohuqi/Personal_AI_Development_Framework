@@ -87,3 +87,5 @@ description: 为功能或 PR 设计验收场景并独立验证，按项目技术
 从当前架构入口按[角色阅读路径](../../../standards/architecture/README.md)只取本任务的批准规格、相关模块/接口、数据/权限不变量、异常恢复与验收；版本不符或决定未批时停止依赖动作。依[术语规范](../../../standards/terminology/README.md)沿用当前概念和必要定义；不重画全套架构图、不维护完整词表、不执行全仓文字替换。机器标识及状态保持原样，冲突交负责角色处理。
 
 文档影响：保证TC、Run、缺陷与实际被测版本可反查；入口引用原结果，局部测试不推导完整AC或Owner验收。按[共用文档标准](../../../standards/documentation/README.md)仅处理当前变更；不新增独立维护阶段。
+
+Lite 仅在项目适用且 Owner 对已验证版本明确同意时省略独立 QA。Master 收到补做决定后，沿原 Linear ID 追加实测。执行者验证和 Owner 省略决定均不可记成独立 QA PASS。

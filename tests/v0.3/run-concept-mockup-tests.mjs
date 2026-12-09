@@ -71,7 +71,7 @@ function gate(x,ready){
 }
 function negative(id,name,change,make=fixture){test(id,name,()=>{const x=make();change(x);gate(x,false);});}
 function preflight(design){
- const subject={repository:design.repository,context_id:design.context_id,task_contract_ref:CONTRACT,
+ const subject={linear_id:'EX-16',repository:design.repository,context_id:design.context_id,task_contract_ref:CONTRACT,
   environment:'isolated',target_ref:'main',base_sha:A,head_sha:B};
  return {schema_version:'padf.action-preflight/v1',now:'2026-10-24T08:00:00Z',action:'START_CODING',subject,
   verification:{verified:true,observed_at:'2026-10-24T07:59:00Z',valid_until:'2026-10-24T08:02:00Z',evidence_ref:evidence('live-verification')},

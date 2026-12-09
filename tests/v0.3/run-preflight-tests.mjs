@@ -37,7 +37,7 @@ function design(subject,approval){
   coding_authorization:{owner_approval_ref:approval,task_contract_ref:subject.task_contract_ref,scope_confirmed:true}};
 }
 function fixture(action='MERGE_PR'){
- const subject={repository:'example/padf',context_id:'PADF-G01',task_contract_ref:link('issues/15#contract'),
+ const subject={repository:'example/padf',context_id:'PADF-G01',linear_id:'EX-16',task_contract_ref:link('issues/15#contract'),
   environment:action==='DEPLOY_PRODUCTION'?'production':'isolated',
   target_ref:action==='RELEASE'?'v0.3.3':action==='DEPLOY_PRODUCTION'?'production':'main',base_sha:A,head_sha:B,
   ...(action==='MERGE_PR'?{pr_number:16,merge_method:'squash'}:{})};
@@ -462,6 +462,63 @@ for(const action of ['CODE','PR_MERGE','RELEASE','PRODUCTION_DEPLOY','MARK_DONE'
 test('dispatch-compatibility','Scope drift and revoked dispatch grants still block',()=>{
  const x=dispatchFixture();x.authorization.status='REVOKED';assert.equal(evaluateDispatchAuthorization(x).decision,'BLOCKED');
  x.authorization.status='APPROVED';x.dispatch.context_id='OTHER';assert.equal(evaluateDispatchAuthorization(x).decision,'BLOCKED');
+});
+
+function liteFixture(){
+ const x=fixture();
+ Object.assign(x.policy,{delivery_track:'LITE',qa_required:false,qa_skip_ref:evidence,
+   track_approval:{status:'APPROVED',linear_id:x.subject.linear_id,evidence_ref:evidence}});
+ delete x.qa;
+ x.executor_verification={status:'EXECUTOR_VERIFIED',head_sha:B,evidence_ref:evidence,untested_required:0};
+ x.qa_skip_decision={status:'APPROVED',kind:'SKIP_INDEPENDENT_QA',linear_id:x.subject.linear_id,head_sha:B,evidence_ref:evidence};
+ return x;
+}
+test('lite','approved Lite QA omission keeps CI and independent review',()=>{
+ const x=liteFixture();decision(x,'READY');
+ assert.equal(reconcileActionEvidence(x).states.QA_PASSED.status,'NOT_VERIFIED');
+ assert(decision(mutate('review',undefined,x)).reasons.includes('INDEPENDENT_REVIEW_NOT_RUN'));
+});
+test('lite','missing Owner QA decision or merge grant each remains independently pending',()=>{
+ decision(mutate('qa_skip_decision',undefined,liteFixture()),'NEEDS_OWNER_DECISION');
+ decision(mutate('authorization',undefined,liteFixture()),'NEEDS_OWNER_DECISION');
+});
+test('lite','stale QA decision requires exact content equivalence evidence',()=>{
+ const x=mutate('qa_skip_decision.head_sha',C,liteFixture());decision(x);
+ Object.assign(x.executor_verification,{equivalent_from_head_sha:C,equivalence_ref:evidence});
+ decision(x,'READY');
+});
+test('lite','Owner requests independent QA; executor session cannot satisfy it',()=>{
+ const x=liteFixture();x.policy.qa_required=true;x.qa={...fixture().qa,session_ref:'session:implementer'};
+ decision(x);assert.equal(reconcileActionEvidence(x).states.QA_PASSED.status,'NOT_VERIFIED');
+ x.qa.session_ref='session:qa';decision(x,'READY');
+});
+test('lite','risk redline requires Full regardless of Owner QA waiver',()=>{
+ for(const risk of ['schema','permissions','data-deletion','external-billing','cross-module','api','product-behavior'])
+   assert(decision(mutate('policy.impacts',[risk],liteFixture())).reasons.includes('FULL_TRACK_REQUIRED'));
+});
+test('lite','protected action requires a Linear task',()=>{
+ assert(decision(mutate('subject.linear_id','N/A',liteFixture())).reasons.includes('FORMAL_TASK_LINEAR_ID_REQUIRED'));
+});
+
+test('lite','START_CODING rejects risk or scope declared only in current design input',()=>{
+ for(const [field,value] of [['risk_flags',['permissions']],['task_class','L']]){
+  const x=fixture('START_CODING');
+  x.policy.delivery_track='LITE';
+  x.policy.track_approval={status:'APPROVED',linear_id:x.subject.linear_id,evidence_ref:evidence};
+  decision(x,'READY');
+  x.design_input[field]=value;
+  assert(decision(x).reasons.includes('FULL_TRACK_REQUIRED'));
+ }
+});
+
+test('lite','new Full-only risks cannot use ordinary low-risk QA or review omission',()=>{
+ const x=fixture();
+ Object.assign(x.policy,{delivery_track:'FULL',impacts:['data-deletion'],qa_required:false,
+  review_required:false,qa_skip_ref:evidence,review_skip_ref:evidence});
+ delete x.qa;delete x.review;
+ const r=decision(x);
+ assert(r.reasons.includes('QA_SKIP_NOT_JUSTIFIED'));
+ assert(r.reasons.includes('MANDATORY_REVIEW_CANNOT_BE_SKIPPED'));
 });
 
 const failed=tests.filter(t=>t.status==='FAIL');

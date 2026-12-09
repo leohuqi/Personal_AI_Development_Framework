@@ -23,6 +23,8 @@
 Imported historical Done may signify implementation archival only. Preserve the consuming project's legacy status semantics.
 
 ## Feature Loop — explicitly started
+
+先按[Lite / Full 交付](delivery-tracks.md)选择任务路径。以下是职责参考；已选 Lite 依其明确的阶段和验收执行，保护动作继续核对现有门禁。
 1. Owner/Master classify S bug, M feature, L cross-module or XL product. Reconcile PRD/UI/Architecture/Feature Spec with Linear ID and original Feature ID.
 2. **Definition of Ready:** unambiguous scope and exclusions, approved Feature Spec/source SHA, resolved dependencies, design decisions/UX baseline, testable acceptance criteria, required tests and explicit approval.
 3. Master resolves [Shared Task Context](../contracts/shared-task-context.md) and pending messages, then creates [Task Contract](../contracts/task-contract.md) with context refs; owner starts Codex on the approved bounded task. Linear Free **does not automatically dispatch**.

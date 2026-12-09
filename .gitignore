@@ -1,0 +1,4 @@
+.padf-history.sqlite
+.padf-history.sqlite-*
+.padf-history.lock
+__pycache__/
