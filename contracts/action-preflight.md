@@ -90,3 +90,8 @@ reconcileActionEvidence分别输出IMPLEMENTATION_COMPLETE、CI_PASSED、QA_PASS
 生命周期输入implementation={status:COMPLETE,head_sha,evidence_ref}、CI/QA/Review如上；pr={merged:true,repository,number,base_sha,head_sha,merge_commit_sha,evidence_ref}须绑定subject仓库/PR身份（若声明）及源Base/HEAD，另保存实际40位merge_commit_sha；正常merge/squash该值与源HEAD不同，不能把两者强行视为相同版本，也不要求把subject改成merge提交来让原CI/QA/Review失效；acceptance如上；deployment={status:DEPLOYED,environment:production,artifact_sha,evidence_ref}。reconcile输出states[上述八枚举]={status:VERIFIED|NOT_VERIFIED,evidence_ref或null}、anomalies[]及recommended_actions[]；独立事实不互相推断。
 
 缺authorization或合法空对象/PENDING为待决定，其他畸形结构（数组、null等）、撤销或范围不匹配为BLOCKED。已解决的关键阻塞在历史来源保留，当前blockers清单只列未解决项；缺清单不等于无阻塞。
+
+### Lite 执行元数据
+所有动作的 subject 增加必填 `linear_id`。Master 实际核验任务且将 ID 绑定到本动作批准记录；此处只验证快照字段与一致性。历史决定/记录保持原样。
+采用 Lite 时设置 `policy.delivery_track: LITE` 和 `policy.track_approval: {status: APPROVED, linear_id, evidence_ref}`，每次按适用风险重判。选择未迁移默认按 Full/原策略处理。Lite 仍要求独立 Review 和 CI；需要独立 QA 时提供其独立 `session_ref`。
+请求省略 QA 时 `qa_required: false` 仍须有效 `qa_skip_ref`，并提供 `executor_verification: {status: EXECUTOR_VERIFIED, head_sha, evidence_ref, untested_required: 0}` 和 `qa_skip_decision: {kind: SKIP_INDEPENDENT_QA, status: APPROVED, head_sha, linear_id, evidence_ref}`；决定的 evidence_ref 与 qa_skip_ref 相同。仅提交身份变化并核验等价时，验证记录绑定当前 HEAD，附 `equivalent_from_head_sha` 和实际 `equivalence_ref`。独立 Review 和其他动作仍分别核验。

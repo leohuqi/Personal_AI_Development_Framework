@@ -28,7 +28,7 @@ description: 依据已批准的功能规格、架构和 UI 约束，实现一个
 6. 开发中运行针对性检查；交接前运行目标项目规定的测试及适用集成、浏览器测试，未运行须说明原因并标记 NOT RUN。
 7. 检查密钥、无关修改、生成物、契约漂移与兼容性。按 AGENTS.md 仅更新受影响规格、契约和必要开发记录。
 8. 提交并创建可审查 PR，描述中同时引用 Linear ID 和原始 Feature ID，说明范围、测试、适用的 UI 截图、迁移与回滚风险。
-9. 按[交付报告](../../../contracts/delivery-report.md)提供证据，由独立 QA、Reviewer 和 Owner 分别完成验证、审查与验收。
+9. 按[交付报告](../../../contracts/delivery-report.md)提供证据，按[交付模式](../../../workflow/delivery-tracks.md)提交针对性执行者验证。Lite 仍须独立 Reviewer；Master 根据实证请求 Owner 决定是否省略独立 QA。执行者结果不填入独立 QA。
 
 ## V0.3 设计输入门禁
 

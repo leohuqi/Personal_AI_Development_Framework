@@ -14,7 +14,7 @@ Task Contract 默认写[六项任务信息](../contracts/task-contract.md)，Han
 
 可从[内容输入示例](../templates/agent-message-input.json)填入真实事实；示例占位符不能直接发布。输入真实任务事实、发送/接收角色、类型、问题/结论、来源和下一动作；来源缺失不编造。TASK_REQUEST 须引用有效批准与有边界 Task Contract；消息本身不制造授权。回复保持 thread_id 并设置 in_reply_to；同一逻辑消息重试使用已生成的原输出，保留 ID、时间与不可变内容，先查询原记录防止重复副作用。已解决状态依契约追加记录，不能用生成器覆盖历史。
 
-发布到已获授权的任务/PR 并核验永久链接，未核验标记 NOT_PERSISTED；收到回复不等于问题解决或产生批准。缺少 Linear/Feature ID 时明确 N/A 及真实替代任务来源，不凭空补造。不得保存密钥、私有推理或完整会话。
+发布到已获授权的任务/PR 并核验永久链接，未核验标记 NOT_PERSISTED；收到回复不等于问题解决或产生批准。正式任务的 Linear ID 必须真实且可核验；仅不适用的 Feature ID 可写 N/A。不得保存密钥、私有推理或完整会话。
 
 ## 分派、执行与恢复
 

@@ -4,6 +4,9 @@
 
 ## 未发布
 
+- 定义 Lite / Full、正式任务 Linear ID、独立验收与 Owner 对 Lite QA 的版本化决定。
+- 提供项目级 SQLite 汇集、重建和查询及 Linear 审阅中心接入方法。
+
 待发布事项以未合并PR和Owner评审入口为准；正式版本以GitHub Release为准。
 
 ## 版本总览

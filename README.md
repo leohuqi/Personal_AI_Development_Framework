@@ -185,4 +185,6 @@ node tests/v0.3/verify-expense-pilot.mjs
 
 ## 项目文档中心与追溯
 
-[通用文档标准](standards/documentation/README.md)要求项目建立可读文档中心，并在每次交付主动更新受影响来源、导航与准确版本；生成式中心落实相关PR/主分支的先检查后构建，小任务可用README，无影响说明依据。默认Lite，已有README与项目工具即可接入，不强制Linear或门户服务；固定采用版本，从当前切片开始。需要整理时由Master按需调用[project-documentation-curator](.agents/skills/project-documentation-curator/SKILL.md)共享能力，不新增角色或前置阶段。兼容范围与验证见[合成演练](tests/documentation/README.md)。
+[通用文档标准](standards/documentation/README.md)要求项目建立可读文档中心，并在每次交付主动更新受影响来源、导航与准确版本；生成式中心落实相关PR/主分支的先检查后构建，小任务可用README，无影响说明依据。默认Lite，已有README与项目工具即可接入，正式任务使用 Linear，无需另建门户服务；固定采用版本，从当前切片开始。需要整理时由Master按需调用[project-documentation-curator](.agents/skills/project-documentation-curator/SKILL.md)共享能力，不新增角色或前置阶段。兼容范围与验证见[合成演练](tests/documentation/README.md)。
+
+[Lite / Full 交付](workflow/delivery-tracks.md)定义任务级裁剪及 Owner 对独立 QA 的决定；[项目历史与 Linear 接入](contracts/project-history.md)提供本地 SQLite 与评审视图的配置。

@@ -21,7 +21,7 @@
 
 ## Agent 维护的来源信息
 
-在同一任务的附录/现有记录里维护 context_id、仓库、任务 URL/ID、不可变 Feature ID、base/head SHA、Task Contract 永久引用、真实批准引用及当前状态。无 Linear 或 Feature ID 时写 N/A 并保留真实任务引用，不发明 ID。仅在有待处理消息、并行工作或恢复时引用对应 thread、工作区归属或检查点；不重复建立 STC、消息与交接正文。
+在同一任务的附录/现有记录里维护 context_id、仓库、任务 URL/ID、不可变 Feature ID、base/head SHA、Task Contract 永久引用、真实批准引用及当前状态。正式任务必填真实 linear_id 与任务链接；仅不适用的 Feature ID 写 N/A。Master 在原任务记录 Lite / Full 及选择依据、验收和当前负责人，见[交付模式](../workflow/delivery-tracks.md)。仅在有待处理消息、并行工作或恢复时引用对应 thread、工作区归属或检查点；不重复建立 STC、消息与交接正文。
 
 每次执行前核对实时授权、来源和依赖，陈旧/冲突只阻断受影响动作。机器字段只能从已核验事实整理，缺失的授权、身份或测试证据不能自动生成。正式 Agent Message 的 envelope 仍按[共用协议](../workflow/agent-protocol.md)及原 schema 完整记录；上面的六项是阅读/填写入口，不是替代机器契约的新 schema。
 

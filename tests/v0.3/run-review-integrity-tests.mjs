@@ -76,7 +76,7 @@ function architectures(scope='module',count=3){
  return refresh(x);
 }
 function preflight(x){
- const subject={repository:x.repository,context_id:x.context_id,task_contract_ref:x.task_contract_ref,
+ const subject={linear_id:'EX-16',repository:x.repository,context_id:x.context_id,task_contract_ref:x.task_contract_ref,
   environment:'isolated',target_ref:'main',base_sha:A,head_sha:B};
  return {schema_version:'padf.action-preflight/v1',now:'2026-10-22T02:00:00Z',action:'START_CODING',subject,
   verification:{verified:true,observed_at:'2026-10-22T01:59:00Z',valid_until:'2026-10-22T02:02:00Z',evidence_ref:evidence},

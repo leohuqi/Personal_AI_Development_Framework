@@ -10,7 +10,7 @@
 
 ## 最小来源
 
-1. Read target project `AGENTS.md` and the assigned tracker Issue/Task Contract.
+1. Read target project `AGENTS.md` and the assigned Linear Issue/Task Contract. Verify the existing Linear ID before formal execution or PR creation; reuse it for the same task. For offline recovery, query the local project history and inspect its evidence references; reconcile unread Linear decisions when connected.
 2. Load the *approved and versioned* Feature Spec or explicit owner scope.
 3. Load only affected UI prototype, API contract, database schema, architecture/ADR, deployment runbook or tests.
 4. Do not preload full PRD, unrelated project documents, all feature files, entire development plan or logs.
