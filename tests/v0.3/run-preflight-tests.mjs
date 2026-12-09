@@ -489,7 +489,8 @@ test('lite','stale QA decision requires exact content equivalence evidence',()=>
 });
 test('lite','Owner requests independent QA; executor session cannot satisfy it',()=>{
  const x=liteFixture();x.policy.qa_required=true;x.qa={...fixture().qa,session_ref:'session:implementer'};
- decision(x);x.qa.session_ref='session:qa';decision(x,'READY');
+ decision(x);assert.equal(reconcileActionEvidence(x).states.QA_PASSED.status,'NOT_VERIFIED');
+ x.qa.session_ref='session:qa';decision(x,'READY');
 });
 test('lite','risk redline requires Full regardless of Owner QA waiver',()=>{
  for(const risk of ['schema','permissions','data-deletion','external-billing','cross-module','api','product-behavior'])
@@ -497,6 +498,27 @@ test('lite','risk redline requires Full regardless of Owner QA waiver',()=>{
 });
 test('lite','protected action requires a Linear task',()=>{
  assert(decision(mutate('subject.linear_id','N/A',liteFixture())).reasons.includes('FORMAL_TASK_LINEAR_ID_REQUIRED'));
+});
+
+test('lite','START_CODING rejects risk or scope declared only in current design input',()=>{
+ for(const [field,value] of [['risk_flags',['permissions']],['task_class','L']]){
+  const x=fixture('START_CODING');
+  x.policy.delivery_track='LITE';
+  x.policy.track_approval={status:'APPROVED',linear_id:x.subject.linear_id,evidence_ref:evidence};
+  decision(x,'READY');
+  x.design_input[field]=value;
+  assert(decision(x).reasons.includes('FULL_TRACK_REQUIRED'));
+ }
+});
+
+test('lite','new Full-only risks cannot use ordinary low-risk QA or review omission',()=>{
+ const x=fixture();
+ Object.assign(x.policy,{delivery_track:'FULL',impacts:['data-deletion'],qa_required:false,
+  review_required:false,qa_skip_ref:evidence,review_skip_ref:evidence});
+ delete x.qa;delete x.review;
+ const r=decision(x);
+ assert(r.reasons.includes('QA_SKIP_NOT_JUSTIFIED'));
+ assert(r.reasons.includes('MANDATORY_REVIEW_CANNOT_BE_SKIPPED'));
 });
 
 const failed=tests.filter(t=>t.status==='FAIL');

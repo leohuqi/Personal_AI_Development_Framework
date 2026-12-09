@@ -25,7 +25,7 @@ def scenario(root):
     original.write_text("Synthetic decision, review and test evidence.")
     a = dict(linear_id="EX-245", track="LITE", version="a" * 40,
              occurred_at="2026-12-09T00:00:00Z", source_path=original.name, actor="fixture",
-             summary="Example receipt", visibility="linear", source_url="https://example.org/evidence")
+             summary="Example\u2028receipt\u2029with\u0085Unicode", visibility="linear", source_url="https://example.org/evidence")
     req = dict(a, event_id="rq-1", kind="OWNER_REQUEST", responsible="owner", decision_kind="SKIP_QA")
     merge = dict(req, event_id="rq-2", decision_kind="MERGE")
     assert write([req, merge]) == {"recorded": 2}
@@ -53,6 +53,11 @@ def scenario(root):
     assert not run("query", "--pending-owner")
     assert not run("render")["labels"][0]["pending"]
     assert "ok-1" not in [d["event_id"] for d in run("render")["documents"]]
+    run("ack", "label", "ok-2", "checked label absent")
+    assert not run("render")["labels"]
+    assert not run("render", "--reconcile-labels")["labels"][0]["pending"]
+    assert "stale label update" in run("ack", "label", "ok-1", "outdated write", fail=True)
+    assert not run("render")["labels"][0]["pending"]
     old = run("query", "--linear", "EX-245")
     expected = run("render")
     db = root / ".padf-history.sqlite"

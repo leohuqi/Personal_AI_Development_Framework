@@ -104,7 +104,7 @@ class History:
         raw = self.ledger.read_text() if self.ledger.exists() else ""
         if raw and not raw.endswith("\n"):
             raise ValueError("ledger missing final newline")
-        for line in raw.splitlines():
+        for line in raw.removesuffix("\n").split("\n") if raw else ():
             event = json.loads(line)
             if event["event_id"] in events:
                 raise ValueError("duplicate event in ledger")
@@ -186,7 +186,7 @@ class History:
                 self.mark_current(db)
         return {"recorded": len(additions)}
 
-    def render(self, db):
+    def render(self, db, reconcile_labels=False):
         receipt_keys = set(self.read_receipts())
         labels = db.execute("""
             SELECT e.event_id, e.linear_id,
@@ -201,7 +201,7 @@ class History:
         """)
         return {
             "labels": [{"event_id": eid, "linear_id": lid, "pending": bool(active)} for eid, lid, active in labels
-                       if f"label/{eid}" not in receipt_keys],
+                       if reconcile_labels or f"label/{eid}" not in receipt_keys],
             "documents": [self.document_entry(json.loads(payload)) for eid, payload in documents
                           if f"document/{eid}" not in receipt_keys],
         }
@@ -236,10 +236,17 @@ class History:
             if stamp != (self.ledger_stamp(),):
                 raise ValueError("local projection is stale; run rebuild")
             if args.command == "render":
-                return self.render(db)
+                return self.render(db, args.reconcile_labels)
             if args.command == "ack":
-                jobs = self.render(db)["labels" if args.channel == "label" else "documents"]
+                jobs = self.render(db, reconcile_labels=True)["labels" if args.channel == "label" else "documents"]
                 receipts = self.read_receipts()
+                if args.channel == "label" and not any(j["event_id"] == args.event_id for j in jobs):
+                    task = db.execute("SELECT linear_id FROM event WHERE event_id=?", (args.event_id,)).fetchone()
+                    if task:
+                        current = next(j for j in jobs if j["linear_id"] == task[0])
+                        receipts.pop(f"label/{current['event_id']}", None)
+                        atomic_write(self.receipts, (pack(receipts) + "\n").encode())
+                    raise ValueError("stale label update; reconcile the latest task state")
                 key = f"{args.channel}/{args.event_id}"
                 if key not in receipts:
                     if not args.receipt.strip() or not any(j["event_id"] == args.event_id for j in jobs):
@@ -266,7 +273,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("record").add_argument("input", type=Path)
     sub.add_parser("rebuild")
-    sub.add_parser("render")
+    sub.add_parser("render").add_argument("--reconcile-labels", action="store_true")
     query = sub.add_parser("query")
     for flag in ("linear", "version", "feature", "track", "type"):
         query.add_argument("--" + flag)

@@ -5,8 +5,8 @@ Owner评审入口/任务：；现有授权及明确范围：；当前Base/HEAD/�
 | 门禁 | PASS / BLOCKED / NOT VERIFIED / N/A及理由 | 精确证据 |
 | --- | --- | --- |
 | 本操作Owner授权 | | |
-| 当前Base/HEAD与目标规则 | | |
-| 实现/CI/适用QA | | |
+| Linear ID、当前Base/HEAD与目标规则 | | |
+| 实现/CI/适用QA（Lite 使用独立 QA 或对应版本的执行者实证与 Owner 省略决定） | | |
 | 真实Fresh-Context Review与条件 | | |
 | 开放发现/关键依赖 | | |
 | 本动作额外前提（Design/Release/Recovery/Acceptance） | | |
