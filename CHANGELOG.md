@@ -4,15 +4,13 @@
 
 ## 未发布
 
-- 定义 Lite / Full、正式任务 Linear ID、独立验收与 Owner 对 Lite QA 的版本化决定。
-- 提供项目级 SQLite 汇集、重建和查询及 Linear 审阅中心接入方法。
-
 待发布事项以未合并PR和Owner评审入口为准；正式版本以GitHub Release为准。
 
 ## 版本总览
 
 | 版本 | 发布日期（北京时间） | 主题 | 发布提交 |
 | --- | --- | --- | --- |
+| [v0.4.1](https://github.com/leohuqi/Personal_AI_Development_Framework/releases/tag/v0.4.1) | 2026-12-10 | Lite / Full 与项目评审历史 | [不可变发布标签](https://github.com/leohuqi/Personal_AI_Development_Framework/tree/v0.4.1) |
 | [v0.4.0](https://github.com/leohuqi/Personal_AI_Development_Framework/releases/tag/v0.4.0) | 2026-10-30 | 项目文档中心与随交付主动同步 | [不可变发布标签](https://github.com/leohuqi/Personal_AI_Development_Framework/tree/v0.4.0) |
 | [v0.3.9](https://github.com/leohuqi/Personal_AI_Development_Framework/releases/tag/v0.3.9) | 2026-10-28 | 主动需求发现、渐进澄清与产品基线 | [不可变发布标签](https://github.com/leohuqi/Personal_AI_Development_Framework/tree/v0.3.9) |
 | [v0.3.8](https://github.com/leohuqi/Personal_AI_Development_Framework/releases/tag/v0.3.8) | 2026-10-27 | 项目独立性、通用文档入口与引用式追溯 | [不可变发布标签](https://github.com/leohuqi/Personal_AI_Development_Framework/tree/v0.3.8) |
@@ -27,6 +25,13 @@
 | [v0.2.0](https://github.com/leohuqi/Personal_AI_Development_Framework/releases/tag/v0.2.0) | 2026-10-13 | 共享上下文与 Agent 通信（CACF） | [c2caac0a](https://github.com/leohuqi/Personal_AI_Development_Framework/commit/c2caac0a6eac220f65667b7fe7cd5e6943dbe807) |
 
 V0.1 是发布前的历史基线，见文末；仓库没有独立的 V0.1 tag 或 Release，不将其补记为正式发布。
+
+## v0.4.1 — 2026-12-10
+
+- **Lite / Full：**正式任务先取得真实 Linear ID，同一任务的多个 PR、返工及升级沿用原 ID。低风险 Lite 保留独立代码审查，Owner 分别决定是否省略独立 QA 及是否合并。
+- **项目历史：**Master 从本地原件汇集可版本化的 JSONL 底账，提供 SQLite 查询、离线重建及同步回执。
+- **Linear 评审入口：**提供自定义视图、审阅标签和置顶文档的配置与增量同步流程。各项目配置并核验实际双写。
+- [版本说明](docs/releases/v0.4.1.md)包含验证依据、接入与回退。
 
 ## v0.4.0 — 2026-10-30
 
